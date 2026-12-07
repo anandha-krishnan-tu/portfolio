@@ -1,97 +1,60 @@
-import { ArrowUpRight, Check } from "lucide-react";
-import { PhoneMockups } from "./PhoneMockups";
-import { HealthcareVisual } from "./HealthcareVisual";
-import { Reveal, SectionLabel, Tags } from "./ui/Reveal";
-import { MagneticLink } from "./ui/MagneticLink";
-const points = [
-  "Designed complete product interfaces",
-  "Built public website, admin and coach portals",
-  "Designed and developed 60+ mobile screens",
-  "Production deployment and store releases",
-];
+﻿import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { projects } from "@/data/content";
+import { ProjectDetails } from "./ProjectDetails";
+import { Reveal, SectionLabel } from "./ui/Reveal";
+
 export function Work() {
   return (
     <section id="work" className="section shell work">
       <SectionLabel number="04">SELECTED WORK</SectionLabel>
       <div className="section-heading">
         <Reveal>
-          <h2>
-            Turning ideas
-            <br />
-            into real products.
-          </h2>
+          <h2>Turning ideas<br />into real products.</h2>
         </Reveal>
-        <p>
-          A showcase of products I&apos;ve designed and developed —<br />
-          each shaped by clarity, technology and purpose.
-        </p>
+        <p>A selection of client work, studio projects, and interactive concepts.</p>
       </div>
-      <Reveal className="project-card featured interactive-project">
-        <div className="project-copy">
-          <span className="project-number">01</span>
-          <h3>NTRL</h3>
-          <h4>Digital Fitness Ecosystem</h4>
-          <p>
-            End-to-end digital fitness platform comprising web, admin, coach and
-            mobile applications.
-          </p>
-          <ul>
-            {points.map((p) => (
-              <li key={p}>
-                <Check /> {p}
-              </li>
-            ))}
-          </ul>
-          <Tags
-            items={[
-              "React",
-              "React Native",
-              "TypeScript",
-              "Figma",
-              "GitHub",
-              "Vercel",
-              "App Stores",
-            ]}
-          />
-          <MagneticLink
-            className="button primary"
-            href="https://ntrl.global"
-            target="_blank"
-            rel="noreferrer"
+
+      <div className="project-grid">
+        {projects.map(({ cover, featured, href, ...project }) => (
+          <article
+            key={project.id}
+            className={`project-card project-${project.id}${featured ? " project-featured" : ""}`}
+            aria-labelledby={`project-title-${project.id}`}
           >
-            View Project <ArrowUpRight />
-          </MagneticLink>
-        </div>
-        <PhoneMockups />
-      </Reveal>
-      <Reveal className="project-card healthcare interactive-project">
-        <div className="project-copy">
-          <span className="project-number">02</span>
-          <h3>
-            Enterprise Healthcare
-            <br />
-            Information Platform
-          </h3>
-          <span className="confidential">
-            Confidential US Healthcare Client
-          </span>
-          <p>
-            Modernized a 15-year-old enterprise healthcare metadata platform
-            through UI/UX design, frontend development and enterprise workflow
-            improvements.
-          </p>
-          <Tags
-            items={[
-              "React",
-              "TypeScript",
-              "Figma",
-              "Bitbucket",
-              "Azure DevOps",
-            ]}
-          />
-        </div>
-        <HealthcareVisual />
-      </Reveal>
+            <div className="project-cover">
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                fill
+                sizes={featured
+                  ? "(min-width: 1384px) 708px, (min-width: 1024px) 54vw, 100vw"
+                  : "(min-width: 1384px) 644px, (min-width: 768px) 48vw, 100vw"}
+              />
+              {cover.label && <span className="project-illustration">{cover.label}</span>}
+            </div>
+
+            <div className="project-copy">
+              <header>
+                <h3 id={`project-title-${project.id}`}>{project.title}</h3>
+                {(project.subtitle || project.note) && (
+                  <p className="project-subtitle">{project.subtitle || project.note}</p>
+                )}
+              </header>
+              <p className="project-description">{project.description}</p>
+
+              <div className="project-actions">
+                {href && (
+                  <a className="project-link interactive-project" href={href} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title} (opens in a new tab)`}>
+                    Visit project <ArrowUpRight aria-hidden="true" />
+                  </a>
+                )}
+                <ProjectDetails project={project} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
